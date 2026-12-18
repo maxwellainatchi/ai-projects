@@ -1,5 +1,38 @@
 [
   {
+    "slug": "munchkin-tracker",
+    "title": "Munchkin Tracker",
+    "summary": "Keeps score for the card game Munchkin: levels, gear, fights, a turn timer, and a graph of everyone racing to the winning level.",
+    "homeBlurb": "Munchkin Tracker keeps the score at the table, hurries along slow turns, and draws the whole game as a race to the finish line.",
+    "description": [
+      "A one-phone scorekeeper for Munchkin. It tracks every player’s level, gear, race and class, steps through turns and rounds, and works out who is winning a fight, helpers and bonuses included. Expansion sets can be switched on to add their races and classes.",
+      "The first few rounds are untimed; after that each turn gets a countdown, which pauses for fights and can be changed or turned off mid-game. A race graph follows everyone’s level or power turn by turn, with class colors and icons, and any mistake can be undone. Made with Claude during a game. It is an unofficial fan tool, not affiliated with Steve Jackson Games."
+    ],
+    "year": 2026,
+    "status": "live",
+    "category": "Interactive",
+    "tags": [
+      "Web app",
+      "Card games",
+      "Scorekeeper"
+    ],
+    "cover": "assets/projects/munchkin-tracker/cover.webp",
+    "thumbnail": "assets/projects/munchkin-tracker/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "assets/projects/munchkin-tracker/tracker.html",
+      "liveLabel": "Open the tracker",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "No account and no server: the game is saved only in your browser.",
+      "The timer never skips anyone’s turn. It only says when time is up."
+    ]
+  },
+  {
     "slug": "intercom",
     "title": "Intercom",
     "summary": "An old apartment intercom, made smart without rewiring it: it hears the buzzer, tells your phone, and presses DOOR for you.",
