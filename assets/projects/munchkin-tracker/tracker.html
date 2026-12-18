@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munchkin tracker</title>
+<meta name="claude:search" content="Game tracker for the card game Munchkin. Players track levels, gear bonuses, race, class and combat strength, step through turns and rounds, and get a 30-second turn timer that starts in round 4. Includes a fight calculator, run-away die and undo. One race graph shows every player's level or power by turn, colored by class with race and class icons, above ranked standings. The timer can be changed mid-game. Expansion packs can be switched on to add their races and classes. The game is saved between visits. Styled as a spellbook, with leather and gold by night and parchment by day; also a score keeper, level counter or turn timer.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<link href="grimoire.css" rel="stylesheet">
+<style>
+/* Page layout on top of the Grimoire components. */
+:root{--c-class:#a8988a;--c-warrior:#ef6a5e;--c-wizard:#6d9df0;--c-thief:#b07fe6;--c-cleric:#c0911a;--c-bard:#e56cac;--c-ranger:#4dab66}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--c-class:#75685f;--c-warrior:#c8281f;--c-wizard:#2a62cc;--c-thief:#7a3db8;--c-cleric:#946600;--c-bard:#c2327d;--c-ranger:#22763a}}
+:root[data-theme=light]{--c-class:#75685f;--c-warrior:#c8281f;--c-wizard:#2a62cc;--c-thief:#7a3db8;--c-cleric:#946600;--c-bard:#c2327d;--c-ranger:#22763a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}p{margin:0}
+.band{padding:20px max(5vw,18px)}.in{max-width:1000px;margin:auto}
+h1,h2{font:600 32px/38px var(--font-serif);margin:0}.num{font-family:var(--font-display);font-weight:600;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.gr-btn{min-height:44px;padding-inline:22px;touch-action:manipulation}.gr-field__control,.gr-select{display:block}.gr-field__input,.gr-select select{min-height:44px;font-size:16px}
+.step{display:flex;align-items:center;gap:4px;margin-top:4px}.step b{min-width:38px;text-align:center;font:600 24px/1 var(--font-display)}
+.st{width:44px;height:44px;padding:0;flex:none;font:500 22px/1 var(--font-sans);color:var(--gold-text);background:var(--surface-sunken);border:1px solid var(--line-gilt);border-radius:var(--radius-xs);box-shadow:inset 0 0 0 2px var(--surface-raised),inset 0 0 0 3px var(--line);cursor:pointer;touch-action:manipulation}.st:active{background:var(--crimson);color:var(--on-crimson)}
+.leaf{font:600 15px/1.3 var(--font-sans);color:var(--ink);border:1px solid var(--line-gilt);border-radius:var(--radius-xs);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 14px;min-height:56px;touch-action:manipulation}.leaf span{flex:1;overflow-wrap:anywhere}.leaf small{display:block;font-weight:400;font-size:13px;color:var(--ink-muted)}.leaf>small{text-align:right}.leaf .num{font-size:20px;min-width:18px;color:var(--gold-text)}
+.st:focus-visible,.leaf:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.xs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:16px 0 26px}
+.xs svg{width:40px;height:40px;flex:none;color:var(--gold-text);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.xs .s{fill:currentColor}
+.xs .leaf::after{content:"Off";font-size:13px;color:var(--ink-muted)}.xs [aria-pressed=true]{background:var(--crimson);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--crimson),inset 0 0 0 3px var(--gold)}.xs [aria-pressed=true],.xs [aria-pressed=true] :is(svg,small),.xs [aria-pressed=true]::after{color:var(--on-crimson)}.xs [aria-pressed=true]::after{content:"On"}
+#hero{text-align:center;padding:56px 18px;margin-bottom:20px}#hero h1{font:600 clamp(34px,9vw,56px)/1.1 var(--font-display);letter-spacing:.02em;padding:18px;background:radial-gradient(closest-side,var(--surface) 55%,transparent)}
+#top{padding:34px 26px 30px;margin:6px}#round{margin-bottom:8px}#who{font:600 clamp(30px,8vw,40px)/1.15 var(--font-display);letter-spacing:.02em;overflow-wrap:anywhere}
+#clock{font-size:clamp(84px,26vw,150px);font-variant-numeric:tabular-nums;margin:12px 0 4px}#clock.txt{font-size:clamp(28px,7.5vw,40px);line-height:1.2;padding:14px 0}#clock.low{color:var(--crimson-text)}
+#note{min-height:24px;margin-bottom:10px;color:var(--ink-muted)}#vial{margin:0 2px 22px}#fill{transition:none}
+#next{flex:1 1 180px;min-height:54px;font-size:15px}#tset{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-muted)}#tset .row{gap:18px;align-items:end}#tset b{color:var(--ink)}
+#list{display:grid;gap:26px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px;padding:0 5px}
+.gr-card{padding:28px 22px 24px;gap:0}.gr-card.on{border-color:var(--gold-text);box-shadow:0 0 0 1px var(--gold-text),var(--shadow-raised)}.gr-card header{display:flex;justify-content:space-between;align-items:start;gap:10px}.gr-card h2{font-size:26px;line-height:30px;overflow-wrap:anywhere}
+.str{text-align:right;font-size:13px;line-height:18px;color:var(--ink-muted);flex:none;padding-right:6px}.str b{display:block;font:600 30px/1.1 var(--font-display);color:var(--gold-text)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:14px;color:var(--ink-muted);margin-top:2px}
+.pips{display:flex;gap:3px;margin:14px 0}.pips i{flex:1;height:10px;background:var(--surface-sunken);border:1px solid var(--line-gilt)}.pips i.f{background:var(--crimson);border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--ink-muted)}.step b{color:var(--ink)}
+.more{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+#fight{padding:34px 26px 30px;margin:6px}#fight .sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.side{display:grid;gap:14px;align-content:start;font-size:13px;color:var(--ink-muted)}.side .num{font-size:52px;color:var(--ink)}
+@media(max-width:420px){#top,#fight{padding-inline:20px}#fight .sides{gap:10px}}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic .s{fill:currentColor}
+#graph{margin:16px 0}.pl{display:block;touch-action:pan-y;cursor:crosshair}.pl text{font:500 13px var(--font-sans);fill:var(--ink)}.pl .gr{stroke:var(--line);fill:none}.pl .cur{stroke:var(--gold-text);stroke-width:1.5}
+.ln>path{fill:none;stroke-width:3;stroke-linejoin:round}.ln.lit>path{stroke-width:5}.ln>.ld,.ln.lit>.ld{stroke:currentColor;stroke-width:1;opacity:.6}.ln.dim{opacity:.15}
+#rank{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}#rank [aria-pressed=true]{border-color:var(--gold-text);box-shadow:inset 0 0 0 1px var(--gold-text)}
+.gr-tabs__list{margin-top:16px;overflow:visible;margin-bottom:26px}.gr-tab{min-height:44px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--gold-text);text-decoration:underline}#gtab{overflow-x:auto}#gtab table{border-collapse:collapse;font-size:14px}#gtab :is(th,td){padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<section id="setup" class="band" hidden><div class="in">
+<header id="hero" data-gr-runewall><h1>Munchkin tracker</h1></header><p style="margin:0 0 18px">Add players in turn order. The first one listed goes first.</p>
+<div id="names" style="display:grid;gap:10px;max-width:520px"></div>
+<div class="row" style="margin:12px 0 22px"><button class="gr-btn" id="addp">Add player</button></div>
+<div class="row" style="align-items:end;margin-bottom:22px">
+<label class="gr-field"><span class="gr-field__label">Winning level</span><span class="gr-select"><select id="goal"><option value="10">10</option><option value="20">20 (Epic)</option></select></span></label>
+<label class="gr-field"><span class="gr-field__label">Turn timer, seconds</span><span class="gr-field__control"><input class="gr-field__input" id="secs" type="number" min="5" max="600" inputmode="numeric"></span></label>
+<label class="gr-field"><span class="gr-field__label">Rounds before timer</span><span class="gr-field__control"><input class="gr-field__input" id="free" type="number" min="0" max="50" inputmode="numeric"></span></label></div>
+<h2 style="font-size:24px">Expansions in play</h2><div class="xs" id="xsa"></div>
+<button id="start" class="gr-btn gr-btn--primary gr-btn--lg" style="width:100%;max-width:520px">Start game</button>
+</div></section>
+<main id="game" hidden>
+<section class="band"><div class="in"><div id="top" class="gr-frame">
+<p id="round" class="gr-eyebrow"></p><h1 id="who"></h1><div id="clock" class="num" role="timer"></div><p id="note"></p><div id="vial" class="gr-progress__track" aria-hidden="true"><div id="fill" class="gr-progress__fill"></div></div>
+<div class="row"><button id="next" class="gr-btn gr-btn--primary">Next turn</button><button id="pause" class="gr-btn">Pause</button><button id="reset" class="gr-btn">Reset</button><button id="tcfg" class="gr-btn" aria-expanded="false" aria-controls="tset">Timer settings</button></div>
+<div id="tset" hidden></div>
+</div></div></section>
+<section id="fightband" class="band" hidden><div class="in"><div id="fight" class="gr-frame"><h2>Fight</h2><div id="fb"></div></div></div></section>
+<section class="band"><div class="in"><div class="row" style="justify-content:space-between"><h2>Players</h2><div class="row"><button id="fbtn" class="gr-btn">Fight</button><button class="gr-btn" id="undo">Undo</button></div></div>
+<div id="list"></div>
+</div></section>
+<div class="band" style="padding-block:6px"><div class="in gr-divider" role="separator"><svg class="gr-divider__mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M9 1l8 8-8 8-8-8z"/><path d="M9 5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg></div></div>
+<section id="hist" class="band"><div class="in"><h2>The race to the top</h2><p style="margin-top:6px">Color shows class, badges mark a new race or class. Tap a player below to pick out their line.</p>
+<div class="gr-tabs__list" role="tablist" aria-label="What the graph shows"><button id="ml" class="gr-tab" role="tab" aria-selected="true">Level</button><button id="ms" class="gr-tab" role="tab" aria-selected="false">Power</button></div>
+<div id="graph"></div><p id="gwhen" style="font-weight:700;margin-bottom:10px"></p><div id="rank"></div><details><summary>Show as a table</summary><p style="font-size:14px">Level / power at the end of each turn</p><div id="gtab"></div></details></div></section>
+<div class="band" style="padding-block:6px"><div class="in gr-divider" role="separator"><svg class="gr-divider__mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M9 1l8 8-8 8-8-8z"/><path d="M9 5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg></div></div>
+<section class="band"><div class="in"><h2>Expansions in play</h2><div class="xs" id="xsb"></div>
+<div class="row" style="margin-top:20px"><button class="gr-btn" id="late">Add player</button><button class="gr-btn" id="new">New game</button></div><p id="saved" role="status" style="margin-top:14px;font-size:14px">Saved on this device</p></div></section>
+</main>
+<script src="grimoire.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='munchkin-tracker-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const RACES=['Human','Elf','Dwarf','Halfling'],CLS=['No class','Warrior','Wizard','Thief','Cleric'];
+const ICON={
+ Human:'<circle class="s" cx="16" cy="10" r="6"/><path class="s" d="M5 29c0-8 4-11 11-11s11 3 11 11z"/>',
+ Elf:'<path class="s" d="M11 28C5 22 7 12 25 3c1 9 0 13-4 16-3 2-3 9-10 9z"/>',
+ Dwarf:'<path class="s" d="M6 13a10 9 0 0 1 20 0z"/><path class="s" d="M6 16h20c0 7-5 11-10 14C11 27 6 23 6 16z"/>',
+ Halfling:'<ellipse class="s" cx="15" cy="21" rx="7" ry="9"/><circle class="s" cx="8" cy="8" r="2.5"/><circle class="s" cx="14" cy="6" r="3"/><circle class="s" cx="21" cy="8" r="3.5"/>',
+ Orc:'<path class="s" d="m2 7 7 4c4-4 10-4 14 0l7-4-5 10c0 8-4 12-9 12S7 25 7 17z"/><path stroke="var(--surface-raised)" d="M12 25v-5m8 5v-5M11 15h2m6 0h2"/>',
+ Gnome:'<path class="s" d="M16 2 26 19H6z"/><path class="s" d="M8 22h16c0 5-4 8-8 8s-8-3-8-8z"/>',
+ Centaur:'<path stroke-width="5" d="M8 27C1 12 8 5 16 5s15 7 8 22"/>',
+ 'Lizard Guy':'<path class="s" d="M3 17C6 9 13 7 20 8l9 6-9 2 8 4c-9 6-21 5-25-3z"/>',
+ 'No class':'<circle cx="16" cy="16" r="9" stroke-dasharray="3 5"/>',
+ Warrior:'<path stroke-width="4" d="M27 5 12 20"/><path stroke-width="3" d="m7 16 9 9M10 22l-6 6"/>',
+ Wizard:'<path class="s" d="m16 2 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>',
+ Thief:'<circle cx="10" cy="22" r="6" stroke-width="4"/><path stroke-width="4" d="M15 17 27 5m-5 5 4 4"/>',
+ Cleric:'<path stroke-width="6" d="M16 4v24M8 12h16"/>',
+ Bard:'<path stroke-width="3" d="M12 24V6l14-3v18"/><circle class="s" cx="8.5" cy="24" r="4"/><circle class="s" cx="22.5" cy="21" r="4"/>',
+ Ranger:'<path stroke-width="3" d="M5 27 27 5M16 5h11v11M5 19v8h8"/>'};
+const ico=(k,c)=>`<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${k}" style="color:var(--${c})">${ICON[k]||ICON.Human}</svg>`;
+const cv=c=>'c-'+(CLS_ALL.includes(c)?c.split(' ').pop().toLowerCase():'class');
+const CLS_ALL=['No class','Warrior','Wizard','Thief','Cleric','Bard','Ranger'];
+const XP=[
+ {id:'2',n:'2: Unnatural Axe',r:['Orc'],c:[],i:'<path d="M9 29 21 7"/><path class="s" d="M19 4c5-2 10 1 10 8-4-1-8-1-12 1-3-2-4-5-4-9 2 1 4 1 6 0z"/>'},
+ {id:'3',n:'3: Clerical Errors',r:['Gnome'],c:['Bard'],i:'<ellipse class="s" cx="11" cy="21" rx="8" ry="7" transform="rotate(-45 11 21)"/><path d="m15 17 11-11m-2-2 4 4"/>'},
+ {id:'5',n:'5: De-Ranged',r:[],c:['Ranger'],i:'<path d="M8 4c16 2 20 12 20 20M8 4l20 20M5 27 25 7m-6 0h6v6M5 27v-5m0 5h5"/>'},
+ {id:'8',n:'8: Half Horse, Will Travel',r:['Centaur','Lizard Guy'],c:[],i:'<path stroke-width="5" d="M8 27C1 12 8 5 16 5s15 7 8 22"/>'},
+ {id:'9',n:'9: Jurassic Snark',r:['Orc','Gnome','Centaur','Lizard Guy'],c:['Bard','Ranger'],i:'<path class="s" d="M16 28c-5 0-7-4-5-8L6 8l6 7 4-12 4 12 6-7-5 12c2 4 0 8-5 8z"/>'}];
+const pool=(base,k,v)=>[...new Set([...base,...XP.filter(x=>S.xp.includes(x.id)).flatMap(x=>x[k]),v])];
+const xpHtml=p=>XP.map(x=>`<button class="leaf gr-paper" id="${p}${x.id}" data-xp="${x.id}" aria-pressed="${S.xp.includes(x.id)}"><svg viewBox="0 0 32 32" aria-hidden="true">${x.i}</svg><span>${x.n}<small>${[...x.r,...x.c].join(', ')}</small></span></button>`).join('');
+const mk=(n,id)=>({id,n,l:1,g:0,r:'Human',c:'No class'});
+const fresh=()=>({on:false,ps:[1,2,3].map(i=>mk('',i)),nid:4,t:0,rd:1,goal:10,secs:30,free:3,f:null,v:2,xp:[],off:false,k:0,log:[]});
+// Games saved before v2 move from the old 20-second default to 30, once.
+const up=d=>{d=JSON.parse(JSON.stringify(d));if(!d.v){if(d.secs===20)d.secs=30;d.v=2}return d};
+let tset=false,S=fresh(),hist=[],open=null,left=0,end=0,run=false,ac=null,armed=0,lastBeep=0;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{S.at=Date.now();local();push()};
+// The game is kept in this browser and, once the db answers, in the artifact's database. The newest save wins.
+let doc=null,busy=false,sent=0,bootAt=0;
+const status=t=>{$('saved').textContent=t};
+async function push(){
+  if(!doc||busy||!S.at||S.at===sent)return;
+  busy=true;const at=S.at;status('Saving…');
+  try{await doc.set(JSON.parse(JSON.stringify(S)));sent=at;status('Saved to your account')}
+  catch{status('Saved on this device only, retrying');setTimeout(push,8000)}
+  busy=false;if(sent===at)push();
+}
+function adopt(d){
+  const moved=d.t!==S.t||d.rd!==S.rd||d.on!==S.on;
+  S={...fresh(),...up(d)};sent=S.at;hist=[];rec();local();
+  if(moved)fullClock();if(winner())stop();draw();status('Saved to your account');
+}
+async function connect(){
+  try{
+    const db=await window.claude?.use?.('db');
+    if(!db)return status('Saved on this device');
+    const ref=db.doc('games/current');let snap;
+    for(;;){
+      try{snap=await ref.get();if(!snap.metadata?.fromCache)break}catch{status('Saved on this device only, retrying')}
+      await new Promise(k=>setTimeout(k,5000));
+    }
+    const d=snap.exists?snap.data():null;
+    if(d?.ps?.length&&d.at>bootAt)adopt(d);
+    doc=ref;if(d&&d.at===S.at){sent=S.at;status('Saved to your account')}
+    push();
+    ref.onSnapshot(q=>{const n=q.exists?q.data():null;if(n?.ps?.length&&n.at>(S.at||0))adopt(n)},()=>{});
+  }catch{status('Saved on this device')}
+}
+const name=p=>p.n||'Player '+(S.ps.indexOf(p)+1);
+// One entry per turn: every player's level, power, race and class as that turn ended.
+function rec(){
+  if(!S.on||!S.ps[S.t])return;
+  const e={k:S.k,rd:S.rd,p:S.ps[S.t].id,v:{}};S.ps.forEach(p=>e.v[p.id]={l:p.l,s:p.l+p.g,r:p.r,c:p.c});
+  if(S.log.at(-1)?.k===S.k)S.log[S.log.length-1]=e;else S.log.push(e);
+  if(S.log.length>400)S.log.shift();
+}
+const timed=()=>!S.off&&S.rd>S.free, winner=()=>S.ps.find(p=>p.l>=S.goal);
+const rem=()=>run?Math.max(0,end-Date.now()):left;
+function go(){if(left>0&&timed()&&!winner()){end=Date.now()+left;run=true}}
+function stop(){left=rem();run=false}
+function fullClock(){run=false;left=S.secs*1000;lastBeep=0;$('clock').classList.remove('low')}
+function beep(f,d){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+// Changing the timer restarts this turn's clock, and keeps it paused if it was paused.
+function retime(fn){const was=timed(),r=run;act(()=>{fn();fullClock();if(r||!was&&!S.f)go()})}
+function act(fn){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fn();rec();if(winner())stop();save();draw()}
+const cfg=(k,v,lab,by)=>`<div><span>${lab}</span><div class="step"><button class="st" id="q${k}-" data-q="${k}:-${by}" aria-label="${lab} down">−</button><b>${v}</b><button class="st" id="q${k}+" data-q="${k}:${by}" aria-label="${lab} up">+</button></div></div>`;
+const stepper=(id,v,lab)=>`<div><span>${lab}</span><div class="step"><button class="st" id="${id}-" data-a="${id}:-1" aria-label="${lab} down">−</button><b>${v}</b><button class="st" id="${id}+" data-a="${id}:1" aria-label="${lab} up">+</button></div></div>`;
+const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+const kind=p=>p.r+(p.c==='No class'?'':' '+p.c);
+let sel=null,mode='l',hot1=null;
+const DASH=['','9 6','2 6','14 5 2 5','5 4','16 8'];
+// One shared race chart. Players of the same class share its color, so their lines differ by dash and by the name at the end.
+function graph(){
+  if(!S.on)return;
+  const L=S.log,n=L.length,el=$('graph'),W=Math.max(280,el.clientWidth),N=S.ps.length,H=Math.max(340,N*30+70),PT=34,PB=26,LX=W>700?170:118,x1=W-LX,x0=26;
+  const all=L.flatMap(e=>S.ps.filter(p=>e.v[p.id]).map(p=>e.v[p.id][mode])),lev=mode==='l';
+  const hi=lev?S.goal:Math.max(10,...all)+1,lo=lev?1:Math.min(0,...all);
+  const X=i=>n<2?x0+8:x0+8+i*(x1-x0-16)/(n-1),Y=v=>PT+(hi-v)*(H-PT-PB-10)/(hi-lo);
+  // Tied levels run side by side instead of hiding each other.
+  const gap=lev?Math.min(4,(Y(1)-Y(2))/(N+1)):0,off=k=>(k-(N-1)/2)*gap;
+  let g='';const step=lev?(S.goal>10?5:1):Math.ceil((hi-lo)/6/5)*5;
+  for(let v=lev?1:Math.ceil(lo/step)*step;v<=hi;v+=lev&&S.goal>10&&v===1?4:step)g+=`<path class="gr" d="M${x0} ${Y(v)}H${x1}"/><text x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  let lx=-99;L.forEach((e,i)=>{if(!i||L[i-1].rd!==e.rd){const x=X(i);if(x-lx>=36&&x<x1-8){g+=`<text x="${x}" y="${H-4}" text-anchor="middle">R${e.rd}</text>`;lx=x}}});
+  if(lev){const c=6,y=8;for(let a=0;x0+a*c<x1;a++)g+=`<rect x="${x0+a*c}" y="${y+(a%2)*c}" width="${Math.min(c,x1-x0-a*c)}" height="${c}" fill="var(--gold-text)"/>`;g+=`<text x="${x1+8}" y="${y+10}" style="font-weight:700">Finish</text>`}
+  const seen={},ends=[];let lines='';
+  S.ps.forEach((p,k)=>{
+    const pts=L.map((e,i)=>({i,...e.v[p.id]})).filter(q=>q.l!=null);if(!pts.length)return;
+    const d=seen[p.c]=(seen[p.c]??-1)+1,at=q=>[X(q.i),Y(q[mode])+off(k)];let s='',b='',a=0;
+    for(let i=1;i<=pts.length;i++)if(i===pts.length||pts[i].c!==pts[a].c){
+      const q=pts.slice(a,Math.min(i+1,pts.length)).map(at);if(q.length<2)q.push([q[0][0]+10,q[0][1]]);
+      s+=`<path d="M${q.map(z=>z.join(' ')).join('L')}" stroke="var(--${cv(pts[a].c)})" stroke-dasharray="${DASH[d%6]}"/>`;a=i}
+    let pr=pts[0];pts.forEach(q=>{const ch=[q.r!==pr.r&&q.r,q.c!==pr.c&&q.c].filter(Boolean);pr=q;const[x,y]=at(q);
+      ch.forEach((m,j)=>{b+=`<g style="color:var(--${cv(q.c)})"><title>${esc(name(p))} became ${m}</title><circle cx="${x+j*18}" cy="${y}" r="9" fill="var(--surface-raised)" stroke="currentColor" stroke-width="2"/><svg class="ic" x="${x+j*18-6}" y="${y-6}" width="12" height="12" viewBox="0 0 32 32">${ICON[m]||ICON.Human}</svg></g>`})});
+    lines+=`<g class="ln" data-p="${p.id}">${s}${b}</g>`;const z=at(pts.at(-1));ends.push({p,x:z[0]+(pts.length<2?10:0),y:z[1],t:z[1]})});
+  // Spread the names at the finish so none overlap.
+  ends.sort((a,b)=>a.y-b.y);const G=26,top=PT+4,bot=H-PB-4;
+  ends.forEach((e,i)=>e.t=Math.max(e.y,i?ends[i-1].t+G:top));
+  for(let i=ends.length-1;i>=0;i--)ends[i].t=Math.min(ends[i].t,i===ends.length-1?bot:ends[i+1].t-G);
+  const room=Math.floor((LX-44)/8);
+  const tags=ends.map(({p,x,y,t})=>{const c=p.c==='No class'?p.r:p.c,nm=name(p);return`<g class="ln" data-p="${p.id}" style="color:var(--${cv(p.c)})"><path class="ld" d="M${x} ${y}L${x1+10} ${t}"/><circle cx="${x1+20}" cy="${t}" r="11" fill="var(--surface-raised)" stroke="currentColor" stroke-width="2"/><svg class="ic" x="${x1+13}" y="${t-7}" width="14" height="14" viewBox="0 0 32 32">${ICON[c]||ICON.Human}</svg><text x="${x1+36}" y="${t+5}" style="font-weight:700">${esc(nm.length>room?nm.slice(0,room-1)+'…':nm)}</text></g>`}).join('');
+  el.innerHTML=`<svg class="pl" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${lev?'Level':'Power'} of every player by turn">${g}${lines}${tags}<path class="cur" d="M0 ${PT-8}V${H-PB}" visibility="hidden"/></svg>`;
+  el._x=X;el._inv=px=>Math.round((px-x0-8)/(x1-x0-16)*(n-1));
+  for(const m of['l','s'])$('m'+m).setAttribute('aria-selected',m===mode);
+  scrub(null);
+  $('gtab').innerHTML=`<table><thead><tr><th>Turn</th>${S.ps.map(p=>`<th>${esc(name(p))}</th>`).join('')}</tr></thead><tbody>${L.map(e=>`<tr><td>R${e.rd} ${esc(turnOf(e))}</td>${S.ps.map(p=>{const q=e.v[p.id];return`<td>${q?q.l+' / '+q.s:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const turnOf=e=>{const p=S.ps.find(p=>p.id===e.p);return p?name(p):'Removed player'};
+function light(){document.querySelectorAll('#graph .ln').forEach(g=>{g.classList.toggle('dim',hot1!=null&&+g.dataset.p!==hot1);g.classList.toggle('lit',+g.dataset.p===hot1)})}
+function scrub(i){
+  sel=i;const e=S.log[i??S.log.length-1];if(!e)return;
+  if(!P(hot1))hot1=null;
+  $('gwhen').textContent=i==null?(S.log.length<2?'Standings now. The graph fills in as turns pass.':'Standings now. Slide across the graph to look back.'):`Round ${e.rd}, ${turnOf(e)}'s turn`;
+  const o=mode==='l'?'s':'l',rows=S.ps.filter(p=>e.v[p.id]).map(p=>({p,q:e.v[p.id]})).sort((a,b)=>b.q[mode]-a.q[mode]||b.q[o]-a.q[o]);
+  $('rank').innerHTML=rows.map(({p,q})=>`<button class="leaf gr-paper" id="h${p.id}" data-h="${p.id}" aria-pressed="${hot1===p.id}"><b class="num">${1+rows.filter(z=>z.q[mode]>q[mode]).length}</b>${ico(q.r,cv(q.c))}${q.c==='No class'?'':ico(q.c,cv(q.c))}<span>${esc(name(p))}<small>${kind(q)}</small></span><small>Level ${q.l}<br>Power ${q.s}</small></button>`).join('');
+  light();
+  const c=document.querySelector('#graph .cur');if(c){c.setAttribute('visibility',i==null?'hidden':'visible');if(i!=null)c.setAttribute('transform',`translate(${$('graph')._x(i)} 0)`)}
+}
+for(const ev of['pointerdown','pointermove'])$('graph').addEventListener(ev,e=>{
+  const v=e.target.closest('.pl'),n=S.log.length;if(!v||n<2)return;
+  const i=Math.min(n-1,Math.max(0,$('graph')._inv(e.clientX-v.getBoundingClientRect().left)));if(i!==sel)scrub(i)});
+for(const ev of['pointerleave','pointerup','pointercancel'])$('graph').addEventListener(ev,e=>{if(ev==='pointerleave'||e.pointerType!=='mouse')scrub(null)});
+let gw=0;const ro=new ResizeObserver(()=>{const w=$('graph').clientWidth;if(w&&w!==gw){gw=w;graph()}});ro.observe($('graph'));
+function clock(){
+  const w=winner(),r=rem(),c=$('clock');let t,txt=false,n='';
+  if(w){t=name(w)+' wins!';txt=true;n='Reached level '+S.goal+'.'}
+  else if(S.off){t='Timer off';txt=true}
+  else if(!timed()){t='No timer yet';txt=true;const k=S.free-S.rd+1;n=`The ${S.secs}-second timer starts in round ${S.free+1}.`}
+  else if(r<=0){t="Time's up";txt=true;n='Pass the turn.'}
+  else{t=Math.ceil(r/1000);n=run?'':(S.f?'Paused for the fight.':'Paused.')}
+  if(c.textContent!==String(t))c.textContent=t;c.classList.toggle('txt',txt);
+  if($('note').textContent!==n)$('note').textContent=n;
+  $('vial').hidden=!timed()||!!w;$('fill').style.setProperty('--value',100*r/(S.secs*1000)+'%');c.classList.toggle('low',timed()&&!w&&r<=5000);
+  $('pause').hidden=$('reset').hidden=!timed()||!!w;$('pause').disabled=r<=0;$('pause').textContent=run?'Pause':'Resume';
+}
+function tick(){
+  if(!run)return;const r=rem(),s=Math.ceil(r/1000);
+  if(s<=5&&s>0&&s!==lastBeep){lastBeep=s;beep(660,.08)}
+  if(r<=0){run=false;left=0;beep(220,.7);try{navigator.vibrate?.([300,100,300])}catch{}window.Grimoire?.cast('top','fail')}
+  clock();
+}
+function draw(){
+  const fid=document.activeElement?.id;
+  $('setup').hidden=S.on;$('game').hidden=!S.on;
+  $('xsa').innerHTML=S.on?'':xpHtml('xa');$('xsb').innerHTML=S.on?xpHtml('xb'):'';
+  if(!S.on){
+    $('names').innerHTML=S.ps.map((p,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="gr-field__control" style="flex:1"><input class="gr-field__input" id="n${p.id}" data-n="${p.id}" maxlength="24" autocomplete="off" aria-label="Player ${i+1} name" placeholder="Player ${i+1}" value="${esc(p.n)}"></span><button class="gr-btn" id="x${p.id}" data-x="${p.id}" ${S.ps.length<3?'disabled':''}>Remove</button></div>`).join('');
+    $('goal').value=S.goal;$('secs').value=S.secs;$('free').value=S.free;
+  }else{
+    const cur=S.ps[S.t];
+    $('round').textContent='Round '+S.rd;$('who').textContent=name(cur)+"'s turn";
+    $('tset').hidden=!tset;$('tcfg').setAttribute('aria-expanded',tset);
+    $('tset').innerHTML=tset?`<div class="row">${cfg('secs',S.secs,'Seconds per turn',5)}${cfg('free',S.free,'Rounds before timer',1)}<button class="gr-btn" id="toff">${S.off?'Turn timer on':'Turn timer off'}</button></div>`:'';
+    $('next').disabled=!!winner();$('undo').disabled=!hist.length;$('fbtn').hidden=!!S.f;
+    $('list').innerHTML=S.ps.map((p,i)=>`<article class="gr-card${i===S.t?' on':''}"><header><div><h2>${esc(name(p))}</h2><p class="who">${ico(p.r,cv(p.c))}${p.c==='No class'?'':ico(p.c,cv(p.c))}${kind(p)}</p></div><div class="str"><b>${p.l+p.g}</b>power</div></header>
+<div class="pips" aria-hidden="true">${Array.from({length:S.goal},(_,k)=>`<i class="${k<p.l?'f':''}"></i>`).join('')}</div>
+<div class="two">${stepper('l'+p.id,p.l,'Level')}${stepper('g'+p.id,p.g,'Gear bonus')}</div>
+<button class="gr-btn" id="o${p.id}" data-o="${p.id}" aria-expanded="${open===p.id}" style="width:100%;margin-top:12px">${open===p.id?'Close':'Edit'}</button>
+${open===p.id?`<div class="more"><label class="gr-field"><span class="gr-field__label">Name</span><span class="gr-field__control"><input class="gr-field__input" id="n${p.id}" data-n="${p.id}" maxlength="24" autocomplete="off" value="${esc(p.n)}"></span></label><div class="two" style="margin:10px 0"><label class="gr-field"><span class="gr-field__label">Race</span><span class="gr-select"><select id="r${p.id}" data-s="r${p.id}">${opts(pool(RACES,'r',p.r),p.r)}</select></span></label><label class="gr-field"><span class="gr-field__label">Class</span><span class="gr-select"><select id="c${p.id}" data-s="c${p.id}">${opts(pool(CLS,'c',p.c),p.c)}</select></span></label></div><div class="row"><button class="gr-btn" id="d${p.id}" data-d="${p.id}">Died: lose all gear</button><button class="gr-btn" id="x${p.id}" data-x="${p.id}" ${S.ps.length<3?'disabled':''}>Remove</button></div></div>`:''}</article>`).join('');
+    $('fightband').hidden=!S.f;
+    if(S.f){
+      const f=S.f,h=S.ps.find(p=>p.id===f.h),us=cur.l+cur.g+(h?h.l+h.g:0)+f.b,m=f.m+f.x,war=[cur,h].some(p=>p?.c==='Warrior'),win=us>m||us===m&&war;
+      $('fb').innerHTML=`<div class="sides"><div class="side"><span>${esc(name(cur))}${h?' and '+esc(name(h)):''}</span><span class="num">${us}</span>${stepper('b',f.b,'One-time bonus')}<label class="gr-field"><span class="gr-field__label">Helper</span><span class="gr-select"><select id="helper"><option value="">None</option>${S.ps.filter(p=>p!==cur).map(p=>`<option value="${p.id}"${p===h?' selected':''}>${esc(name(p))} (+${p.l+p.g})</option>`).join('')}</select></span></label></div>
+<div class="side"><span>Monster</span><span class="num">${m}</span>${stepper('m',f.m,'Monster level')}${stepper('x',f.x,'Monster bonus')}</div></div>
+<p style="font-weight:700;margin-bottom:12px">${win?(us===m?'Tie, and a Warrior wins ties.':'Winning by '+(us-m)+'.'):'Losing. Need '+(m-us+(war?0:1))+' more to win.'}${f.d?` Rolled ${f.d}: ${f.d>4?'got away':'caught'}, before any run-away bonus.`:''}</p>
+<div class="row" style="align-items:end">${stepper('w',f.w,'Levels won')}<button id="won" class="gr-btn" ${win?'':'disabled'}>Won the fight</button><button class="gr-btn" id="roll">Roll to run away</button><button class="gr-btn" id="endf">End fight</button></div>`;
+    }
+    clock();graph();
+  }
+  if(fid&&document.activeElement?.id!==fid)$(fid)?.focus({preventScroll:true});
+}
+const P=id=>S.ps.find(p=>p.id===+id);
+function endFight(){S.f=null;go()}
+function remove(id){const i=S.ps.findIndex(p=>p.id===+id),was=i===S.t;if(S.f&&(was||S.f.h===+id))S.f=null;S.ps.splice(i,1);
+  if(i<S.t)S.t--;else if(was&&S.t>=S.ps.length){S.t=0;if(S.on)S.rd++}
+  if(was&&S.on){fullClock();go()}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
+  const d=b.dataset,id=b.id;if(id==='next'&&e.detail)b.blur();
+  if(id!=='new'&&armed){armed=0;$('new').textContent='New game'}
+  if(d.a){const[k,v]=d.a.split(':');act(()=>{const n=k.slice(1);if(n){const p=P(n);p[k[0]]=k[0]==='l'?Math.min(S.goal,Math.max(1,p.l+ +v)):p.g+ +v}else{const lo={m:1,w:1}[k]??-99;S.f[k]=Math.max(lo,S.f[k]+ +v)}})}
+  else if(d.o){open=open===+d.o?null:+d.o;draw()}
+  else if(id==='ml'||id==='ms'){mode=id[1];graph()}
+  else if(d.h){hot1=hot1===+d.h?null:+d.h;scrub(null);$('h'+d.h)?.focus({preventScroll:true})}
+  else if(d.q){const[k,v]=d.q.split(':');retime(()=>{S[k]=k==='secs'?Math.min(600,Math.max(5,S.secs+ +v)):Math.min(50,Math.max(0,S.free+ +v))})}
+  else if(id==='toff')retime(()=>{S.off=!S.off});
+  else if(id==='tcfg'){tset=!tset;draw()}
+  else if(d.xp)act(()=>{S.xp=S.xp.includes(d.xp)?S.xp.filter(x=>x!==d.xp):[...S.xp,d.xp]});
+  else if(d.d)act(()=>{P(d.d).g=0});
+  else if(d.x)act(()=>remove(d.x));
+  else if(id==='addp'||id==='late'){const n=S.nid;act(()=>{S.ps.push(mk('',S.nid++));if(S.on)open=n});$('n'+n)?.focus()}
+  else if(id==='start'){S.on=true;S.t=0;S.rd=1;S.k=0;S.log=[];rec();hist=[];open=null;fullClock();go();save();draw();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}}
+  else if(id==='next')act(()=>{S.f=null;S.t++;if(S.t>=S.ps.length){S.t=0;S.rd++}S.k++;fullClock();go()});
+  else if(id==='pause'){run?stop():go();clock()}
+  else if(id==='reset'){fullClock();go();clock()}
+  else if(id==='fbtn')act(()=>{stop();S.f={m:1,x:0,b:0,h:null,w:1,d:0}});
+  else if(id==='won'){act(()=>{const p=S.ps[S.t];p.l=Math.min(S.goal,p.l+S.f.w);endFight()});window.Grimoire?.cast('top','success')}
+  else if(id==='roll')act(()=>{S.f.d=1+Math.floor(Math.random()*6)});
+  else if(id==='endf')act(endFight);
+  else if(id==='undo'&&hist.length){const t=[S.t,S.rd,S.secs,S.free,S.off]+'';stop();S=JSON.parse(hist.pop());if([S.t,S.rd,S.secs,S.free,S.off]+''!==t)fullClock();save();draw()}
+  else if(id==='new'){if(!armed){armed=1;b.textContent='Tap again to reset'}else{armed=0;b.textContent='New game';S.ps.forEach(p=>Object.assign(p,mk(p.n,p.id)));S.on=false;S.f=null;S.t=0;S.rd=1;S.k=0;S.log=[];hist=[];run=false;save();draw();scrollTo(0,0)}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.n){P(t.dataset.n).n=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target,lim=(a,b,c)=>Math.min(b,Math.max(a,Math.round(+t.value)||c));
+  if(t.dataset.s)act(()=>{P(t.dataset.s.slice(1))[t.dataset.s[0]]=t.value});
+  else if(t.id==='helper')act(()=>{S.f.h=+t.value||null});
+  else if(t.id==='goal'){S.goal=+t.value;save()}
+  else if(t.id==='secs'){t.value=S.secs=lim(5,600,30);save()}
+  else if(t.id==='free'){t.value=S.free=lim(0,50,0);save()}
+  else if(t.dataset.n&&S.on)setTimeout(draw,200);
+});
+function start(d){
+  if(!d?.ps)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(d?.ps?.length)S={...fresh(),...up(d)};
+  if(S.on&&!S.at)S.at=Date.now();
+  bootAt=S.at||0;rec();local();fullClock();draw();setInterval(tick,100);connect();
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
