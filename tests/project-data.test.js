@@ -34,7 +34,7 @@ test('categories are unique and deterministic', () => {
     { category: 'Visual' },
     { category: 'Audio' }
   ]), ['Audio', 'Visual']);
-  assert.deepEqual(getCategories([{ category: 'Other' }, { category: 'Tools' }, { category: 'Play' }]), ['Play', 'Tools', 'Other']);
+  assert.deepEqual(getCategories([{ category: 'Other' }, { category: 'Tools' }, { category: 'Play' }]), ['Tools', 'Play', 'Other']);
 });
 
 test('loadProjects rejects malformed non-array payloads', async () => {

@@ -14,10 +14,10 @@ export function getProjectBySlug(projects, slug) {
 
 /** The index's chapters, in reading order. A category missing here still appears, after these. */
 export const CHAPTERS = {
+  Tools: { latin: 'Instrumenta', english: 'The instruments' },
   Play: { latin: 'Ludus', english: 'The game' },
   Everyday: { latin: 'Cotidiana', english: 'Daily things' },
   Home: { latin: 'Domus', english: 'The house' },
-  Tools: { latin: 'Instrumenta', english: 'The instruments' },
   Reading: { latin: 'Litterae', english: 'The letters' }
 };
 

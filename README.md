@@ -8,7 +8,7 @@ A lightweight static portfolio for creative projects, in a ritual design: a dark
 
 Fields: `slug`, `title`, `tagline` (one short line for the index, 60 characters at most), `summary`, `description`, `year`, `status` (`live`, `preview`, `prototype`, `experiment` or `complete`), `category`, `tags`, `madeWith` (the tools used, such as `["Claude", "ChatGPT"]`), `cover`, optional `thumbnail`, `coverMode`, `homeBlurb`, `promises`, `featured`, `gallery`, and `links` (`live`, optional `liveLabel`, `source`). The thumbnail is used in the index when present; otherwise the cover is used. Set `coverMode` to `contain` for portrait artwork. `promises` lists what the project will and won't do and appears in its own block on the project page. Set `featured: true` to pin a project to the "Latest" slot on the home page; otherwise the first project is shown. Empty optional links are not rendered.
 
-The chapters are `Play`, `Everyday`, `Home`, `Tools` and `Reading`, set in `CHAPTERS` in `js/project-data.js`. Within a chapter, projects follow their order in the JSON.
+The chapters are `Tools`, `Play`, `Everyday`, `Home` and `Reading`, set in `CHAPTERS` in `js/project-data.js`. Within a chapter, projects follow their order in the JSON.
 
 The home page is the index. It shows the latest project, every project grouped into chapters by `category`, with filters, and a strip of work on the bench. `projects.html` forwards to it. The About page totals the `madeWith` credits across all projects.
 
