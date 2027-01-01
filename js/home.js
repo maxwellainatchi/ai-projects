@@ -1,5 +1,5 @@
-import { loadProjects, getCategories } from './project-data.js';
-import { filterProjects, featuredProject, renderFeaturedHTML, renderProjectRowHTML, renderBenchCardHTML, toRoman } from './rendering.js';
+import { loadProjects, getCategories, CHAPTERS } from './project-data.js?v=20270102';
+import { filterProjects, featuredProject, renderFeaturedHTML, renderChapterHTML, renderBenchCardHTML, toRoman } from './rendering.js?v=20270102';
 
 const featured = document.querySelector('#featured');
 const list = document.querySelector('#project-list');
@@ -8,8 +8,8 @@ const status = document.querySelector('#page-status');
 const bench = document.querySelector('#bench-list');
 
 function renderList(projects, category) {
-  // Numerals follow each project's place in the full index, so they stay stable while filtering.
-  list.innerHTML = filterProjects(projects, category).map((p) => renderProjectRowHTML(p, projects.indexOf(p))).join('');
+  const shown = category === 'All' ? getCategories(projects) : [category];
+  list.innerHTML = shown.map((name) => renderChapterHTML(name, filterProjects(projects, name), CHAPTERS[name])).join('');
 }
 
 try {

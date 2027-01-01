@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  renderProjectRowHTML, renderProjectDetailHTML, renderFeaturedHTML, renderBenchCardHTML,
+  renderEntryHTML, renderChapterHTML, renderProjectDetailHTML, renderFeaturedHTML, renderBenchCardHTML,
   renderInDevelopmentCardHTML, renderToolTotalsHTML, filterProjects, featuredProject, toRoman, incantation, riteName
 } from '../js/rendering.js';
 
@@ -25,16 +25,25 @@ test('an incantation pairs Latin with an English translation hidden from screen 
   assert.match(html, /<span class="te" aria-hidden="true">In the making<\/span>/);
 });
 
-test('index row is one link holding numeral, image, title, summary, tools and plain status', () => {
-  const html = renderProjectRowHTML(project, 1);
+test('index entry is one link holding image, title, tagline and plain status', () => {
+  const html = renderEntryHTML({ ...project, tagline: 'Short line.' });
   assert.equal((html.match(/<a\b/g) || []).length, 1);
   assert.match(html, /href="project\/ghostcast"/);
-  assert.match(html, />II</);
   assert.match(html, /cover\.svg/);
   assert.match(html, /Ghostcast/);
-  assert.match(html, /conversational audio/);
-  assert.match(html, /Claude · ChatGPT/);
+  assert.match(html, /Short line\./);
+  assert.doesNotMatch(html, /conversational audio/);
   assert.match(html, /<b>Experiment<\/b>/);
+  assert.match(renderEntryHTML(project), /conversational audio/);
+});
+
+test('index chapter labels its entries, with or without an incantation', () => {
+  const html = renderChapterHTML('Play', [project], { latin: 'Ludus', english: 'The game' });
+  assert.match(html, /aria-labelledby="chapter-play"/);
+  assert.match(html, /<h3 id="chapter-play">Play<\/h3>/);
+  assert.match(html, /Ludus/);
+  assert.equal((html.match(/<li>/g) || []).length, 1);
+  assert.doesNotMatch(renderChapterHTML('New', [project]), /class="inc"/);
 });
 
 test('featured project prefers an explicit flag and links to the live project first', () => {

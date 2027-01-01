@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { loadProjects, getProjectBySlug, getCategories } from '../js/project-data.js';
+import { loadProjects, getProjectBySlug, getCategories, CHAPTERS } from '../js/project-data.js';
 
 const data = JSON.parse(await readFile(new URL('../data/projects.json', import.meta.url), 'utf8'));
 
@@ -16,6 +16,8 @@ test('every project credits its tools and uses a known status', () => {
   for (const project of data) {
     assert.ok(Array.isArray(project.madeWith) && project.madeWith.length > 0, `${project.slug} needs madeWith`);
     assert.ok(['live', 'preview', 'prototype', 'experiment', 'complete'].includes(project.status), `${project.slug} status`);
+    assert.ok(Object.hasOwn(CHAPTERS, project.category), `${project.slug} category`);
+    assert.ok(project.tagline && project.tagline.length <= 60, `${project.slug} tagline`);
     if (project.promises) assert.ok(project.promises.every((p) => typeof p === 'string' && p.length > 0));
   }
   assert.deepEqual(data.find((p) => p.slug === 'ghostcast').madeWith, ['Claude', 'ChatGPT']);
@@ -32,6 +34,7 @@ test('categories are unique and deterministic', () => {
     { category: 'Visual' },
     { category: 'Audio' }
   ]), ['Audio', 'Visual']);
+  assert.deepEqual(getCategories([{ category: 'Other' }, { category: 'Tools' }, { category: 'Play' }]), ['Tools', 'Play', 'Other']);
 });
 
 test('loadProjects rejects malformed non-array payloads', async () => {
