@@ -1,5 +1,235 @@
 [
   {
+    "slug": "simmer",
+    "title": "Simmer",
+    "summary": "A cozy recipe app: bring recipes in from a link, a photo or pasted text, and keep a cookbook of what you’ve actually made.",
+    "homeBlurb": "Simmer turns a link, a photo of a cookbook page or pasted text into a recipe you can cook from, and remembers how it went each time.",
+    "description": [
+      "Simmer is a cookbook for a small circle of friends. Give it a link, a photo of a page or card, or pasted text, and it drafts the recipe for you to check before it’s saved. It can also follow recipe sites and show what’s new on them.",
+      "While you cook, you can scale the servings, tick off ingredients and keep the screen awake. Afterwards you can post photos, a rating and what you changed, or remix a recipe into a new one that still credits the original. The personal cookbook works now; the friends feed is next. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "preview",
+    "category": "Apps",
+    "tags": [
+      "Web app",
+      "Recipes",
+      "Cooking"
+    ],
+    "cover": "assets/projects/simmer/cover.webp",
+    "thumbnail": "assets/projects/simmer/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "Every imported recipe is shown to you to check before it’s saved.",
+      "A remix always keeps a credit to the original."
+    ]
+  },
+  {
+    "slug": "subway-display",
+    "title": "Subway Display",
+    "summary": "An e-paper board that shows the next 1, 2 and 3 trains, uptown and downtown, with service alerts.",
+    "homeBlurb": "Subway Display puts the next 1, 2 and 3 trains on a small e-paper screen, so you know when to leave without picking up your phone.",
+    "description": [
+      "A small e-paper board for one subway station. Uptown is on the left and downtown on the right, with the next train in large numbers and the two after it beside them. A triangle in the corner warns of service alerts, and turning the dial pages through them.",
+      "A small server reads the MTA’s live feeds and sends the board only what it needs to draw. The screen’s code already runs in a browser simulator; putting it on the real board comes next. The server began as a copy of vinayakankugoyal’s open-source subway-display. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "prototype",
+    "category": "Home",
+    "tags": [
+      "Hardware",
+      "ESP32",
+      "E-paper",
+      "Transit"
+    ],
+    "cover": "assets/projects/subway-display/cover.webp",
+    "thumbnail": "assets/projects/subway-display/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "When alerts can’t be fetched, it says so instead of showing none."
+    ]
+  },
+  {
+    "slug": "bar-crawl-game",
+    "title": "Bar Crawl Game",
+    "summary": "A phone-first game for a bar crawl: teams, tasks, photo and video proof, and live scores, all run by one host.",
+    "homeBlurb": "Bar Crawl Game splits a party into teams, sends them from bar to bar, and lets the host judge their photos while the scores move.",
+    "description": [
+      "Built for my birthday and played in December 2026. Guests open an invitation, RSVP and get sorted into teams. On the night, they check in at each stop, send photos and videos as proof, and watch the scores change. The host judges everything from a control room on their phone.",
+      "It can also run as a scavenger hunt, with clues to solve, head-to-head challenges and points to steal. Uploads survive a lost signal and carry on when it returns. Next, I’m making it work for other people’s crawls, not only mine. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "live",
+    "category": "Interactive",
+    "tags": [
+      "Web app",
+      "Party game",
+      "Scavenger hunt"
+    ],
+    "cover": "assets/projects/bar-crawl-game/cover.webp",
+    "thumbnail": "assets/projects/bar-crawl-game/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "Guests can play without making an account.",
+      "Other teams only ever see roughly where you are."
+    ]
+  },
+  {
+    "slug": "harpocrates",
+    "title": "Harpocrates",
+    "summary": "A secrets keeper that lets Claude ask for a password or key, and hands it over only when I approve.",
+    "homeBlurb": "Harpocrates holds the keys. Claude can ask for one and say why, and nothing moves until I approve it on my phone.",
+    "description": [
+      "AI assistants sometimes need a password or an API key to do a job, and pasting one into a chat is a bad habit. With Harpocrates, Claude asks for a secret by name and gives a reason. My phone gets the request, and I approve it with a passkey or turn it down.",
+      "The values stay in a 1Password vault. Claude gets a single-use link that saves the secret straight to where it’s needed, so it never has to appear in the conversation. Servers can fetch their own secrets too, and every request is logged. It’s named for the Greek god of silence. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "live",
+    "category": "Tools",
+    "tags": [
+      "Security",
+      "MCP",
+      "1Password",
+      "Self-hosted"
+    ],
+    "cover": "assets/projects/harpocrates/cover.webp",
+    "thumbnail": "assets/projects/harpocrates/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "Secret values are never stored in its own database or written to its logs.",
+      "Each secret needs approval, unless I’ve given that client standing access."
+    ]
+  },
+  {
+    "slug": "door-access",
+    "title": "Door Access",
+    "summary": "Send a guest a link that buzzes them in, and stops working when you say so.",
+    "homeBlurb": "Door Access gives each guest a link with a Buzz me in button, good for as long as you choose.",
+    "description": [
+      "The companion to Intercom. Intercom made the old buzzer smart; Door Access lets other people use it safely. Each guest link has a start, an end and an optional limit on how many times it works, and it can be revoked at any time. Friends and family can have standing access with their own sign-in.",
+      "There’s also an online doorbell: a visitor taps a tag or opens a page, my phone rings with video or voice, and I can talk to them and let them in. Party mode answers every ring for a few hours, then turns itself off. It’s self-hosted and works through Home Assistant. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "live",
+    "category": "Home",
+    "tags": [
+      "Web app",
+      "Home Assistant",
+      "Self-hosted"
+    ],
+    "cover": "assets/projects/door-access/cover.webp",
+    "thumbnail": "assets/projects/door-access/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "Guest links expire, and can be revoked at any time.",
+      "Doorbell calls are never recorded.",
+      "Party mode always ends by itself."
+    ]
+  },
+  {
+    "slug": "marrow",
+    "title": "Marrow",
+    "summary": "A personal health record on your own server: portal records, PDFs and notes gathered into one history you can trace.",
+    "homeBlurb": "Marrow gathers records from a patient portal, PDFs and your own notes into one health history, and shows where every line came from.",
+    "description": [
+      "Health records end up scattered across portals, PDFs and memory. Marrow collects them in one place: medications, lab results against their reference ranges, vaccines, visits, conditions and allergies. It can connect to Epic’s MyChart, or you can add records by hand.",
+      "Every source is kept exactly as it arrived, and the combined record is built on top, so any line can be traced back. It looks like a hospital monitor crossed with a paper chart. It’s a personal project for keeping my own records, not a hosted service. Made with Claude."
+    ],
+    "year": 2026,
+    "status": "live",
+    "category": "Apps",
+    "tags": [
+      "Web app",
+      "Health records",
+      "Self-hosted"
+    ],
+    "cover": "assets/projects/marrow/cover.webp",
+    "thumbnail": "assets/projects/marrow/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "https://maxwellainatchi.github.io/marrow-site/",
+      "liveLabel": "Visit the Marrow site",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude"
+    ],
+    "promises": [
+      "It only reads from your patient portal, and never changes anything there.",
+      "Every source is kept exactly as it arrived.",
+      "It runs on a server you control."
+    ]
+  },
+  {
+    "slug": "rummage",
+    "title": "Rummage",
+    "summary": "A raccoon named Scraps digs through your camera roll each day and puts the junkiest photos on top for you to swipe away.",
+    "homeBlurb": "Rummage finds photos from this day in past years, stacks the likely junk on top, and lets Scraps the raccoon eat what you toss.",
+    "description": [
+      "An iPhone app for cleaning up a photo library a little at a time. Each day it gathers photos from the same date in past years and deals you 5, 15 or 30 of them, with the likeliest junk first: screenshots, blurry shots, near-duplicates and pocket photos. Swipe left to toss, right to keep.",
+      "You review the trash before it’s emptied, and you can ask why any photo was picked. Not in the mood? Snooze, and the pile moves to tomorrow. The junk scoring is plain arithmetic on the phone, with no AI. Made with Claude, with Scraps illustrated in ChatGPT."
+    ],
+    "year": 2026,
+    "status": "complete",
+    "category": "Apps",
+    "tags": [
+      "iPhone app",
+      "Photos",
+      "Cleanup"
+    ],
+    "cover": "assets/projects/rummage/cover.webp",
+    "thumbnail": "assets/projects/rummage/thumbnail.webp",
+    "gallery": [],
+    "links": {
+      "live": "",
+      "source": ""
+    },
+    "madeWith": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "promises": [
+      "Nothing is deleted until you review the pile and confirm.",
+      "Your photos never leave your phone.",
+      "Favorites, hidden photos and edited photos are left alone."
+    ]
+  },
+  {
     "slug": "munchkin-tracker",
     "title": "Munchkin Tracker",
     "summary": "Keeps score for the card game Munchkin: levels, gear, fights, a turn timer, and a graph of everyone racing to the winning level.",

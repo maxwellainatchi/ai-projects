@@ -33,11 +33,11 @@ test('the old projects page forwards to the index', async () => {
   assert.match(html, /href="index\.html#index"/);
 });
 
-test('workbench lists four unlinked projects with descriptions, tags, artwork and a known stage', async () => {
+test('workbench lists unlinked projects with descriptions, tags, artwork and a known stage', async () => {
   const html = await readFile('in-development.html', 'utf8');
   assert.match(html, /id="development-grid"/);
   const entries = JSON.parse(await readFile('data/in-development.json', 'utf8'));
-  assert.deepEqual(entries.map(({ title }) => title), ['Task Management', 'Travel Planner', 'Webhaven', 'Fantasy Baseball']);
+  assert.deepEqual(entries.map(({ title }) => title), ['Daedalus', 'Task Management', 'Travel Planner', 'Webhaven', 'Fantasy Baseball']);
   for (const entry of entries) {
     assert.ok(entry.summary.length > 40);
     assert.ok(entry.tags.length >= 2);

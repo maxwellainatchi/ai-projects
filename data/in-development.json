@@ -1,5 +1,16 @@
 [
   {
+    "title": "Daedalus",
+    "summary": "One place to see a whole homelab: what every machine and service is doing, what needs attention, and who can reach what. For now it only reads; making changes, with a way to undo them, comes later.",
+    "tags": [
+      "Homelab",
+      "Dashboard",
+      "Self-hosted"
+    ],
+    "image": "assets/in-development/daedalus.webp",
+    "stage": "building"
+  },
+  {
     "title": "Task Management",
     "summary": "An offline-first, ADHD-friendly app for capturing ideas and turning them into doable tasks. Projects hold context, while capacity check-ins and commitments help shape the day without making a missed date a dead end.",
     "tags": [
