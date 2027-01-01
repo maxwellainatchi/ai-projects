@@ -84,7 +84,7 @@ test('portfolio artwork referenced by pages and project data exists', async () =
 
 test('page classes have matching styles', async () => {
   const css = await readFile('css/styles.css', 'utf8');
-  for (const selector of ['.site-frame', '.band', '.corner', '.shell', '.hero', '.circle', '.featured', '.work-row', '.bench', '.detail', '.oaths', '.seal', '.opus', '.phases', '.about-hero', '.arch', '.rite', '.tool-row', '.site-footer', '.veil', '.status-mark']) {
+  for (const selector of ['.site-frame', '.band', '.corner', '.shell', '.hero', '.circle', '.featured', '.chapter', '.entry', '.bench', '.detail', '.oaths', '.seal', '.opus', '.phases', '.about-hero', '.arch', '.rite', '.tool-row', '.site-footer', '.veil', '.status-mark']) {
     assert.ok(css.includes(selector), `missing ${selector}`);
   }
 });

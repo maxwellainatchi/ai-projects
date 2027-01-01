@@ -1,4 +1,4 @@
-import { renderInDevelopmentCardHTML } from './rendering.js';
+import { renderInDevelopmentCardHTML } from './rendering.js?v=20270102';
 
 const grid = document.querySelector('#development-grid');
 const status = document.querySelector('#page-status');

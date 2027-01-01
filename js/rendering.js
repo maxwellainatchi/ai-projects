@@ -74,16 +74,21 @@ function liveLink(project, cls = 'button blood') {
   return `<a class="${cls}" href="${esc(project.links.live)}">${esc(project.links.liveLabel || 'Open the project')} <span aria-hidden="true">↗</span></a>`;
 }
 
-/** One row of the index list. The whole row is a single link to the project page. */
-export function renderProjectRowHTML(project, index) {
+/** One compact entry in the index. The whole entry is a single link to the project page. */
+export function renderEntryHTML(project) {
   const contain = project.coverMode === 'contain' ? ' contain' : '';
-  return `<a class="work-row" href="project/${encodeURIComponent(project.slug)}" aria-label="${esc(project.title)}: ${esc(project.summary)}">`
-    + `<span class="work-num" aria-hidden="true">${toRoman(index + 1)}</span>`
-    + `<span class="work-thumb${contain}">${veil(project.thumbnail || project.cover)}</span>`
-    + `<span class="work-copy"><span class="work-title">${esc(project.title)}</span><span class="work-summary">${esc(project.summary)}</span></span>`
-    + `<span class="work-meta meta">${esc(project.category)}${madeWithText(project) ? `<br>${esc(madeWithText(project))}` : ''}</span>`
+  return `<li><a class="entry" href="project/${encodeURIComponent(project.slug)}">`
+    + `<span class="entry-thumb${contain}">${veil(project.thumbnail || project.cover)}</span>`
+    + `<span class="entry-title">${esc(project.title)}</span>`
     + renderStatusHTML(project.status)
-    + `<span class="work-arrow" aria-hidden="true">→</span></a>`;
+    + `<span class="entry-tagline">${esc(project.tagline || project.summary)}</span></a></li>`;
+}
+
+/** One chapter of the index: a heading with its incantation, then its entries. */
+export function renderChapterHTML(category, projects, rite) {
+  const id = `chapter-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  return `<section class="chapter" aria-labelledby="${id}"><header class="chapter-head">${rite ? incantation(rite.latin, rite.english) : ''}`
+    + `<h3 id="${id}">${esc(category)}</h3></header><ul class="entries">${projects.map(renderEntryHTML).join('')}</ul></section>`;
 }
 
 export function renderFeaturedHTML(project) {

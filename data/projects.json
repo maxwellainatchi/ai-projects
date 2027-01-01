@@ -2,6 +2,7 @@
   {
     "slug": "simmer",
     "title": "Simmer",
+    "tagline": "Recipes in from anywhere, and how they turned out.",
     "summary": "A cozy recipe app: bring recipes in from a link, a photo or pasted text, and keep a cookbook of what you’ve actually made.",
     "homeBlurb": "Simmer turns a link, a photo of a cookbook page or pasted text into a recipe you can cook from, and remembers how it went each time.",
     "description": [
@@ -10,7 +11,7 @@
     ],
     "year": 2026,
     "status": "preview",
-    "category": "Apps",
+    "category": "Everyday",
     "tags": [
       "Web app",
       "Recipes",
@@ -34,6 +35,7 @@
   {
     "slug": "subway-display",
     "title": "Subway Display",
+    "tagline": "The next trains, on e-paper.",
     "summary": "An e-paper board that shows the next 1, 2 and 3 trains, uptown and downtown, with service alerts.",
     "homeBlurb": "Subway Display puts the next 1, 2 and 3 trains on a small e-paper screen, so you know when to leave without picking up your phone.",
     "description": [
@@ -66,6 +68,7 @@
   {
     "slug": "shenanigans",
     "title": "Shenanigans",
+    "tagline": "A bar crawl game with teams, tasks and live scores.",
     "summary": "A phone-first game for a bar crawl: teams, tasks, photo and video proof, and live scores, all run by one host.",
     "homeBlurb": "Shenanigans splits a party into teams, sends them from bar to bar, and lets the host judge their photos while the scores move.",
     "description": [
@@ -74,7 +77,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Interactive",
+    "category": "Play",
     "tags": [
       "Web app",
       "Party game",
@@ -98,6 +101,7 @@
   {
     "slug": "harpocrates",
     "title": "Harpocrates",
+    "tagline": "Secrets for Claude, one approval at a time.",
     "summary": "A secrets keeper that lets Claude ask for a password or key, and hands it over only when I approve.",
     "homeBlurb": "Harpocrates holds the keys. Claude can ask for one and say why, and nothing moves until I approve it on my phone.",
     "description": [
@@ -131,6 +135,7 @@
   {
     "slug": "door-access",
     "title": "Door Access",
+    "tagline": "Links that buzz guests in, until you say stop.",
     "summary": "Send a guest a link that buzzes them in, and stops working when you say so.",
     "homeBlurb": "Door Access gives each guest a link with a Buzz me in button, good for as long as you choose.",
     "description": [
@@ -164,6 +169,7 @@
   {
     "slug": "marrow",
     "title": "Marrow",
+    "tagline": "A personal health record on your own server.",
     "summary": "A personal health record on your own server: portal records, PDFs and notes gathered into one history you can trace.",
     "homeBlurb": "Marrow gathers records from a patient portal, PDFs and your own notes into one health history, and shows where every line came from.",
     "description": [
@@ -172,7 +178,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Apps",
+    "category": "Everyday",
     "tags": [
       "Web app",
       "Health records",
@@ -197,6 +203,7 @@
   {
     "slug": "rummage",
     "title": "Rummage",
+    "tagline": "A raccoon eats the junk in your camera roll.",
     "summary": "A raccoon named Scraps digs through your camera roll each day and puts the junkiest photos on top for you to swipe away.",
     "homeBlurb": "Rummage finds photos from this day in past years, stacks the likely junk on top, and lets Scraps the raccoon eat what you toss.",
     "description": [
@@ -205,7 +212,7 @@
     ],
     "year": 2026,
     "status": "complete",
-    "category": "Apps",
+    "category": "Everyday",
     "tags": [
       "iPhone app",
       "Photos",
@@ -231,6 +238,7 @@
   {
     "slug": "munchkin-tracker",
     "title": "Munchkin Tracker",
+    "tagline": "Keeps score for a game of Munchkin.",
     "summary": "Keeps score for the card game Munchkin: levels, gear, fights, a turn timer, and a graph of everyone racing to the winning level.",
     "homeBlurb": "Munchkin Tracker keeps the score at the table, hurries along slow turns, and draws the whole game as a race to the finish line.",
     "description": [
@@ -239,7 +247,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Interactive",
+    "category": "Play",
     "tags": [
       "Web app",
       "Card games",
@@ -264,6 +272,7 @@
   {
     "slug": "intercom",
     "title": "Intercom",
+    "tagline": "An old buzzer made smart, without rewiring.",
     "summary": "An old apartment intercom, made smart without rewiring it: it hears the buzzer, tells your phone, and presses DOOR for you.",
     "homeBlurb": "Intercom listens for the building buzzer, sends a notification with a Buzz button to your phone, and has a little robot press DOOR when you tap it.",
     "description": [
@@ -300,6 +309,7 @@
   {
     "slug": "sift",
     "title": "Sift",
+    "tagline": "Swipe through your contacts and archive the strays.",
     "summary": "Swipe through your Google contacts one card at a time, and archive the ones you no longer need to a spreadsheet instead of losing them.",
     "homeBlurb": "Sift deals out your contacts one card at a time. Swipe left to archive, right to keep, and nothing is removed until you confirm.",
     "description": [
@@ -308,7 +318,7 @@
     ],
     "year": 2026,
     "status": "complete",
-    "category": "Apps",
+    "category": "Everyday",
     "tags": [
       "Web app",
       "Google Contacts",
@@ -334,6 +344,7 @@
   {
     "slug": "the-story-distilled",
     "title": "[The Story, Distilled]",
+    "tagline": "The Wandering Inn, counted without spoilers.",
     "summary": "Spoiler-aware statistics for The Wandering Inn: word counts, how often anything is mentioned, and every Skill the System grants.",
     "homeBlurb": "[The Story, Distilled] counts The Wandering Inn, from its seventeen million words to every Skill granted, and never shows past the chapter you have read to.",
     "description": [
@@ -342,7 +353,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Apps",
+    "category": "Reading",
     "tags": [
       "Web app",
       "Statistics",
@@ -367,6 +378,7 @@
   {
     "slug": "bento",
     "title": "Bento",
+    "tagline": "Turn any JSON into a small app.",
     "summary": "Turn any JSON into a small app: drag fields onto a grid, pick how each one is shown, and run it.",
     "homeBlurb": "Bento turns a JSON file into an app, laying its fields out as tables, charts, maps and tabs on a grid.",
     "description": [
@@ -375,7 +387,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Apps",
+    "category": "Tools",
     "tags": [
       "Web app",
       "JSON",
@@ -400,6 +412,7 @@
   {
     "slug": "depot",
     "title": "Depot",
+    "tagline": "Every package manager in one window.",
     "summary": "One desktop window for every package manager, on this computer and on your other machines: what is installed, what has updates, and what happened.",
     "homeBlurb": "Depot gathers Homebrew, the Mac App Store, npm, pipx, Cargo, winget and more into one window, reaches your other Macs and Linux machines over SSH, and shows every command it runs.",
     "description": [
@@ -409,7 +422,7 @@
     ],
     "year": 2026,
     "status": "preview",
-    "category": "Apps",
+    "category": "Tools",
     "tags": [
       "Desktop app",
       "Package managers",
@@ -438,6 +451,7 @@
   {
     "slug": "ghostcast",
     "title": "Ghostcast",
+    "tagline": "Go live to an audience of AI.",
     "summary": "Go live to an AI chat audience that reacts to your voice, camera, and stream moments.",
     "homeBlurb": "Ghostcast imagines a livestream with an AI audience that responds to voice, camera, and the rhythm of the room.",
     "description": [
@@ -446,7 +460,7 @@
     ],
     "year": 2026,
     "status": "experiment",
-    "category": "Interactive",
+    "category": "Play",
     "tags": [
       "App",
       "Streaming",
@@ -470,6 +484,7 @@
   {
     "slug": "god-is-a-dick",
     "title": "God Is a Dick: SINfully Good",
+    "tagline": "A satirical and very unkosher cookbook.",
     "summary": "A satirical cookbook of spectacularly, unapologetically non-kosher food.",
     "homeBlurb": "God Is a Dick: SINfully Good turns forbidden pairings into a full satirical cookbook.",
     "description": [
@@ -478,7 +493,7 @@
     ],
     "year": 2026,
     "status": "complete",
-    "category": "Writing",
+    "category": "Reading",
     "tags": [
       "Cookbook",
       "Food"
@@ -500,6 +515,7 @@
   {
     "slug": "dirhaven",
     "title": "Dirhaven",
+    "tagline": "Your filesystem as a pixel-art town.",
     "summary": "Explore your filesystem as a pixel-art town where folders become places and files become objects.",
     "homeBlurb": "Dirhaven makes a filesystem walkable, giving folders streets and files things to discover.",
     "description": [
@@ -508,7 +524,7 @@
     ],
     "year": 2026,
     "status": "prototype",
-    "category": "Interactive",
+    "category": "Play",
     "tags": [
       "Game",
       "Filesystem"
@@ -532,6 +548,7 @@
   {
     "slug": "sunder",
     "title": "Sunder",
+    "tagline": "Scan a receipt and split it fairly.",
     "summary": "Scan a receipt, split the items fairly, and keep track of who has paid.",
     "homeBlurb": "Sunder brings the group back to earth, scanning receipts and finding fair shares.",
     "description": [
@@ -540,7 +557,7 @@
     ],
     "year": 2026,
     "status": "live",
-    "category": "Apps",
+    "category": "Everyday",
     "tags": [
       "App",
       "Receipt scanning"

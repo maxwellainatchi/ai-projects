@@ -12,6 +12,16 @@ export function getProjectBySlug(projects, slug) {
   return projects.find((project) => project.slug === slug) ?? null;
 }
 
+/** The index's chapters, in reading order. A category missing here still appears, after these. */
+export const CHAPTERS = {
+  Play: { latin: 'Ludus', english: 'The game' },
+  Everyday: { latin: 'Cotidiana', english: 'Daily things' },
+  Home: { latin: 'Domus', english: 'The house' },
+  Tools: { latin: 'Instrumenta', english: 'The instruments' },
+  Reading: { latin: 'Litterae', english: 'The letters' }
+};
+
 export function getCategories(projects) {
-  return [...new Set(projects.map((project) => project.category).filter(Boolean))];
+  const used = new Set(projects.map((project) => project.category).filter(Boolean));
+  return [...Object.keys(CHAPTERS).filter((name) => used.has(name)), ...[...used].filter((name) => !Object.hasOwn(CHAPTERS, name))];
 }
