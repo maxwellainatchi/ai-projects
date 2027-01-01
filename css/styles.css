@@ -221,7 +221,7 @@ p { margin: 0; }
 .wb-hero .big { font-size: clamp(88px, 11vw, 150px); line-height: .85; }
 .wb-hero h1 { font: italic 400 40px var(--display); color: #e0d7cd; }
 .phases-panel { display: flex; flex-direction: column; gap: 22px; padding: 28px 30px; border: 1px solid var(--rust); background: rgba(9,11,12,.6); }
-.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .phases > div { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .phases .inc { font-size: 18px; }
 .phases-note { font: italic 400 18px/1.5 var(--display); color: var(--muted); }
@@ -401,6 +401,7 @@ p { margin: 0; }
   .neighbour .veil { height: 64px; }
   .neighbour-title { font-size: 28px; }
   .phases-panel { padding: 22px 18px; }
+  .phases { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
   .tool-row { grid-template-columns: 96px 1fr 90px; }
   .tool-name { font-size: 22px; }
   .gallery { grid-template-columns: 1fr 1fr; }

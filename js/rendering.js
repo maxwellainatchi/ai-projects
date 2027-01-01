@@ -32,7 +32,8 @@ export const STAGES = {
   sketch: { latin: 'Nova', english: 'New', label: 'sketch', phase: 1 },
   building: { latin: 'Crescens', english: 'Waxing', label: 'building', phase: 2 },
   testing: { latin: 'Gibbosa', english: 'Gibbous', label: 'testing', phase: 3 },
-  released: { latin: 'Plena', english: 'Full', label: 'released', phase: 4 }
+  released: { latin: 'Plena', english: 'Full', label: 'released', phase: 4 },
+  paused: { latin: 'Decrescens', english: 'Waning', label: 'paused', phase: 5 }
 };
 
 export function moonSVG(stage, size = 24) {
@@ -40,7 +41,8 @@ export function moonSVG(stage, size = 24) {
     sketch: '',
     building: '<path class="moon-lit" d="M12 2a10 10 0 0 1 0 20a5 10 0 0 0 0-20Z"/>',
     testing: '<path class="moon-lit" d="M12 2a10 10 0 0 1 0 20a5 10 0 0 1 0-20Z"/>',
-    released: '<circle class="moon-lit" cx="12" cy="12" r="10"/>'
+    released: '<circle class="moon-lit" cx="12" cy="12" r="10"/>',
+    paused: '<path class="moon-lit" d="M12 2a10 10 0 0 0 0 20a5 10 0 0 1 0-20Z"/>'
   }[stage] ?? '';
   return `<svg class="moon moon-${esc(stage)}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle class="moon-ring" cx="12" cy="12" r="10"/>${lit}</svg>`;
 }
