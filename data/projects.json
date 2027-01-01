@@ -64,10 +64,10 @@
     ]
   },
   {
-    "slug": "bar-crawl-game",
-    "title": "Bar Crawl Game",
+    "slug": "shenanigans",
+    "title": "Shenanigans",
     "summary": "A phone-first game for a bar crawl: teams, tasks, photo and video proof, and live scores, all run by one host.",
-    "homeBlurb": "Bar Crawl Game splits a party into teams, sends them from bar to bar, and lets the host judge their photos while the scores move.",
+    "homeBlurb": "Shenanigans splits a party into teams, sends them from bar to bar, and lets the host judge their photos while the scores move.",
     "description": [
       "Built for my birthday and played in December 2026. Guests open an invitation, RSVP and get sorted into teams. On the night, they check in at each stop, send photos and videos as proof, and watch the scores change. The host judges everything from a control room on their phone.",
       "It can also run as a scavenger hunt, with clues to solve, head-to-head challenges and points to steal. Uploads survive a lost signal and carry on when it returns. Next, I’m making it work for other people’s crawls, not only mine. Made with Claude."
@@ -80,8 +80,8 @@
       "Party game",
       "Scavenger hunt"
     ],
-    "cover": "assets/projects/bar-crawl-game/cover.webp",
-    "thumbnail": "assets/projects/bar-crawl-game/thumbnail.webp",
+    "cover": "assets/projects/shenanigans/cover.webp",
+    "thumbnail": "assets/projects/shenanigans/thumbnail.webp",
     "gallery": [],
     "links": {
       "live": "",
@@ -182,8 +182,7 @@
     "thumbnail": "assets/projects/marrow/thumbnail.webp",
     "gallery": [],
     "links": {
-      "live": "https://maxwellainatchi.github.io/marrow-site/",
-      "liveLabel": "Visit the Marrow site",
+      "live": "",
       "source": ""
     },
     "madeWith": [
